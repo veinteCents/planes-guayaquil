@@ -339,7 +339,7 @@ $('sort').addEventListener('change',draw);
 let aceptaGoogle=false;const vista=$('vista');
 $('list').addEventListener('click',e=>{const b=e.target.closest('[data-calle]');if(!b)return;$('vistaN').textContent=b.dataset.n;
  const carga=()=>{const f=document.createElement('iframe');f.title='Vista de la calle de '+b.dataset.n;f.setAttribute('sandbox','allow-scripts allow-same-origin');f.src='https://www.google.com/maps?layer=c&cbll='+b.dataset.calle+'&cbp=11,0,0,0,0&hl=es&output=svembed';$('vistaF').replaceChildren(f);$('vistaP').hidden=false};
- if(aceptaGoogle)carga();else{$('vistaP').hidden=true;$('vistaF').innerHTML='<div class="pide"><p>Esta vista es de Google. Al cargarla, Google recibe datos como tu dirección IP y puede usar cookies. <a href="cookies.html">Más información</a></p><button type="button">Aceptar y ver la calle</button></div>';$('vistaF').querySelector('button').addEventListener('click',()=>{aceptaGoogle=true;carga();$('cierra').focus()})}
+ if(aceptaGoogle)carga();else{$('vistaP').hidden=true;$('vistaF').innerHTML='<div class="pide"><p><b>¿Vemos cómo es la calle?</b><br>Te la muestra Google, que recibe datos como tu dirección IP y puede usar cookies. <a href="cookies.html">Saber más</a></p><button type="button">Sí, ver la calle</button></div>';$('vistaF').querySelector('button').addEventListener('click',()=>{aceptaGoogle=true;carga();$('cierra').focus()})}
  vista.showModal()});
 $('cierra').addEventListener('click',()=>vista.close());vista.addEventListener('click',e=>{if(e.target===vista)vista.close()});vista.addEventListener('close',()=>$('vistaF').replaceChildren());
 // La iguana: comentarios en guayaco según lo que se elige
